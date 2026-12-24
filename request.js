@@ -1,0 +1,2 @@
+const form=document.getElementById('request-form'),error=document.getElementById('request-error');
+form.addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;error.textContent='';try{const data=await fieldApi('/api/requests',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(form)))});document.getElementById('ref').textContent=data.id;form.hidden=true;document.getElementById('success').hidden=false;}catch(err){error.textContent=err.message;}finally{btn.disabled=false;}});
